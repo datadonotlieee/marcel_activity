@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("231915boborolMVCCRUDOPERATION")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33b8fca1d0b81cf120df36211714563c7344e2d2")]
 [assembly: System.Reflection.AssemblyProductAttribute("231915boborolMVCCRUDOPERATION")]
 [assembly: System.Reflection.AssemblyTitleAttribute("231915boborolMVCCRUDOPERATION")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

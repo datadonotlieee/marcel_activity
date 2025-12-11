@@ -138,3 +138,4 @@ C:\Users\Marcel\source\repos\Git Test\marcel_activity\231915boborolMVCCRUDOPERAT
 C:\Users\Marcel\source\repos\Git Test\marcel_activity\231915boborolMVCCRUDOPERATION\obj\Debug\net8.0\231915boborolMVCCRUDOPERATION.pdb
 C:\Users\Marcel\source\repos\Git Test\marcel_activity\231915boborolMVCCRUDOPERATION\obj\Debug\net8.0\231915boborolMVCCRUDOPERATION.genruntimeconfig.cache
 C:\Users\Marcel\source\repos\Git Test\marcel_activity\231915boborolMVCCRUDOPERATION\obj\Debug\net8.0\ref\231915boborolMVCCRUDOPERATION.dll
+C:\Users\Marcel\source\repos\Git Test\marcel_activity\231915boborolMVCCRUDOPERATION\obj\Debug\net8.0\231915boborolMVCCRUDOPERATION.sourcelink.json

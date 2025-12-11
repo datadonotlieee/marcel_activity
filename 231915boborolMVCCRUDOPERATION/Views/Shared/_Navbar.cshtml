@@ -1,0 +1,63 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+
+<!-- VERSION 2: FLAT MINIMALIST NAVBAR -->
+<nav style="background-color: #FFFFFF; border-bottom: 1px solid #EBEBEB; padding: 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 24px;">
+        <!-- Logo -->
+        <div style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: #1F3A5F; font-size: 18px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="2">
+                <path d="M22 10v6m0 0a8 8 0 01-16 0m16 0V8a6 6 0 00-6-6h-4a6 6 0 00-6 6v8m0 0a8 8 0 0016 0"></path>
+            </svg>
+            <span>SMS v2</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <div style="display: flex; gap: 2px;">
+            <a asp-controller="_231915boborolDASHBOARD" asp-action="Index" 
+               style="padding: 10px 16px; border-radius: 5px 0 0 5px; color: @(currentController.Contains("DASHBOARD") ? "white" : "#2C2C2C"); 
+                       background-color: @(currentController.Contains("DASHBOARD") ? "#1F3A5F" : "transparent"); 
+                       font-size: 14px; font-weight: 500; transition: all 0.2s; text-decoration: none; border: 1px solid #EBEBEB;">
+                Dashboard
+            </a>
+            <a asp-controller="_231915boborolSTUDENT" asp-action="Index"
+               style="padding: 10px 16px; color: @(currentController.Contains("STUDENT") ? "white" : "#2C2C2C"); 
+                       background-color: @(currentController.Contains("STUDENT") ? "#1F3A5F" : "transparent"); 
+                       font-size: 14px; font-weight: 500; transition: all 0.2s; text-decoration: none; border: 1px solid #EBEBEB; border-left: none;">
+                Students
+            </a>
+            <a asp-controller="_231915boborolCOURSE" asp-action="Index"
+               style="padding: 10px 16px; color: @(currentController.Contains("COURSE") ? "white" : "#2C2C2C"); 
+                       background-color: @(currentController.Contains("COURSE") ? "#1F3A5F" : "transparent"); 
+                       font-size: 14px; font-weight: 500; transition: all 0.2s; text-decoration: none; border: 1px solid #EBEBEB; border-left: none;">
+                Courses
+            </a>
+            <a asp-controller="_231915boborolREPORTS" asp-action="Index"
+               style="padding: 10px 16px; border-radius: 0 5px 5px 0; color: @(currentController.Contains("REPORTS") ? "white" : "#2C2C2C"); 
+                       background-color: @(currentController.Contains("REPORTS") ? "#1F3A5F" : "transparent"); 
+                       font-size: 14px; font-weight: 500; transition: all 0.2s; text-decoration: none; border: 1px solid #EBEBEB; border-left: none;">
+                Reports
+            </a>
+        </div>
+
+        <!-- User & Logout -->
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="font-size: 14px;">
+                <div style="font-weight: 500; color: #2C2C2C;">
+                    @{
+                        var userName = Context.Session.GetString("UserName") ?? "Admin";
+                    }
+                    @userName
+                </div>
+                <div style="font-size: 12px; color: #999999;">Administrator</div>
+            </div>
+            <a asp-controller="_231915boborolLOGIN" asp-action="Logout" 
+               style="padding: 8px 12px; background-color: #F4F4F4; color: #666666; border-radius: 5px; 
+                       border: 1px solid #EBEBEB; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s;"
+               onmouseover="this.style.backgroundColor='#E0E0E0'" onmouseout="this.style.backgroundColor='#F4F4F4'">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>

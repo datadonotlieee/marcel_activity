@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Management System</title>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* ==================== VERSION 2: FLAT MINIMALIST THEME ==================== */
+        
+        /* Color Palette */
+        :root {
+            --color-navy: #1F3A5F;
+            --color-navy-light: #2A4A75;
+            --color-navy-dark: #142D47;
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F8F8F8;
+            --color-bg-tertiary: #F4F4F4;
+            --color-text-primary: #2C2C2C;
+            --color-text-secondary: #666666;
+            --color-text-light: #999999;
+            --color-border: #EBEBEB;
+            --color-border-dark: #DCDCDC;
+            --color-success: #2E7D32;
+            --color-error: #C62828;
+            --color-warning: #F57C00;
+            --color-info: #0277BD;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+        
+        /* Typography */
+        h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+        h2 { font-size: 22px; font-weight: 600; }
+        h3 { font-size: 18px; font-weight: 600; }
+        h4 { font-size: 16px; font-weight: 600; }
+        h5 { font-size: 14px; font-weight: 600; }
+        h6 { font-size: 12px; font-weight: 600; }
+        
+        p { font-size: 14px; color: var(--color-text-secondary); }
+        small { font-size: 12px; color: var(--color-text-light); }
+        
+        a { color: var(--color-navy); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: var(--color-navy-light); }
+        
+        /* Layout Container */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Cards & Sections */
+        .card {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 20px;
+            transition: border-color 0.2s;
+        }
+        
+        .card:hover {
+            border-color: var(--color-border-dark);
+        }
+        
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--color-border);
+            margin: -20px -20px 16px -20px;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+        
+        .section {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .section-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--color-border);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+        
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--color-text-light);
+            margin-top: 4px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-navy);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-navy-light);
+        }
+        
+        .btn-secondary {
+            background-color: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border-dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--color-border);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-navy);
+            border: 1px solid var(--color-navy);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-navy);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--color-error);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #B71C1C;
+        }
+        
+        .btn-small {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 6px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid var(--color-border-dark);
+            border-radius: 5px;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            transition: border-color 0.2s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-navy);
+            box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table thead {
+            background-color: var(--color-bg-tertiary);
+            border-bottom: 1px solid var(--color-border-dark);
+        }
+        
+        .table thead th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .table tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 14px;
+        }
+        
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table tbody tr:hover {
+            background-color: var(--color-bg-secondary);
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+        
+        .badge-primary {
+            background-color: rgba(31, 58, 95, 0.1);
+            color: var(--color-navy);
+        }
+        
+        .badge-success {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--color-success);
+        }
+        
+        .badge-danger {
+            background-color: rgba(198, 40, 40, 0.1);
+            color: var(--color-error);
+        }
+        
+        .badge-warning {
+            background-color: rgba(245, 127, 0, 0.1);
+            color: var(--color-warning);
+        }
+        
+        .badge-male {
+            background-color: rgba(2, 119, 189, 0.1);
+            color: var(--color-info);
+        }
+        
+        .badge-female {
+            background-color: rgba(192, 57, 119, 0.1);
+            color: #C03977;
+        }
+        
+        /* Grid & Spacing */
+        .grid { display: grid; gap: 20px; }
+        .grid-1 { grid-template-columns: 1fr; }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        
+        @@media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        }
+        
+        /* Stat Cards */
+        .stat-card {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--color-navy);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-bg-tertiary);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            color: var(--color-navy);
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--color-text-light);
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 14px 16px;
+            border-radius: 5px;
+            border-left: 4px solid;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background-color: rgba(46, 125, 50, 0.05);
+            border-color: var(--color-success);
+            color: var(--color-success);
+        }
+        
+        .alert-danger {
+            background-color: rgba(198, 40, 40, 0.05);
+            border-color: var(--color-error);
+            color: var(--color-error);
+        }
+        
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .mt-0 { margin-top: 0; }
+        .mt-8 { margin-top: 8px; }
+        .mt-12 { margin-top: 12px; }
+        .mt-16 { margin-top: 16px; }
+        .mt-20 { margin-top: 20px; }
+        .mt-24 { margin-top: 24px; }
+        .mb-0 { margin-bottom: 0; }
+        .mb-8 { margin-bottom: 8px; }
+        .mb-12 { margin-bottom: 12px; }
+        .mb-16 { margin-bottom: 16px; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-24 { margin-bottom: 24px; }
+        .flex { display: flex; gap: 12px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .flex-center { display: flex; justify-content: center; align-items: center; gap: 12px; }
+        
+    </style>
+</head>
+<body>
+    @RenderBody()
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

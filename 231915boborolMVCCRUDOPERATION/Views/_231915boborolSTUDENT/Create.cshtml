@@ -1,0 +1,100 @@
+@model _231915boborolMVCCRUDOPERATION.Models.StudentFormViewModel
+@{
+    ViewData["Title"] = "Add Student";
+    Layout = "_Layout";
+}
+
+<!-- Navbar -->
+@await Html.PartialAsync("_Navbar")
+
+<!-- Page Container -->
+<div style="padding: 32px 24px; background-color: #F8F8F8; min-height: calc(100vh - 64px);">
+    <div style="max-width: 600px;">
+        <!-- Back Link -->
+        <a asp-action="Index" style="display: inline-flex; align-items: center; gap: 8px; color: #1F3A5F; text-decoration: none; margin-bottom: 24px; font-weight: 500;">
+            <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+            Back to Students
+        </a>
+
+        <!-- Form Card -->
+        <div style="background-color: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 6px; padding: 32px;">
+            <h1 style="font-size: 24px; font-weight: 600; color: #2C2C2C; margin-bottom: 8px;">Add Student</h1>
+            <p style="font-size: 14px; color: #999999; margin-bottom: 32px;">Create a new student record</p>
+
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+                    <!-- First Name -->
+                    <div>
+                        <label asp-for="Student.FirstName" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">First Name *</label>
+                        <input asp-for="Student.FirstName" 
+                               placeholder="Enter first name"
+                               style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;" />
+                        <span asp-validation-for="Student.FirstName" style="display: block; font-size: 12px; color: #DC3545; margin-top: 4px;"></span>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div>
+                        <label asp-for="Student.LastName" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Last Name *</label>
+                        <input asp-for="Student.LastName" 
+                               placeholder="Enter last name"
+                               style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;" />
+                        <span asp-validation-for="Student.LastName" style="display: block; font-size: 12px; color: #DC3545; margin-top: 4px;"></span>
+                    </div>
+
+                    <!-- Middle Name -->
+                    <div>
+                        <label asp-for="Student.MiddleName" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Middle Name</label>
+                        <input asp-for="Student.MiddleName" 
+                               placeholder="Enter middle name"
+                               style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;" />
+                    </div>
+
+                    <!-- Birthday -->
+                    <div>
+                        <label asp-for="Student.Birthday" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Birthday *</label>
+                        <input asp-for="Student.Birthday" 
+                               type="date"
+                               style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;" />
+                        <span asp-validation-for="Student.Birthday" style="display: block; font-size: 12px; color: #DC3545; margin-top: 4px;"></span>
+                    </div>
+
+                    <!-- Gender -->
+                    <div>
+                        <label asp-for="Student.Gender" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Gender *</label>
+                        <select asp-for="Student.Gender" style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <span asp-validation-for="Student.Gender" style="display: block; font-size: 12px; color: #DC3545; margin-top: 4px;"></span>
+                    </div>
+
+                    <!-- Course -->
+                    <div>
+                        <label asp-for="Student.CourseId" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Course *</label>
+                        <select asp-for="Student.CourseId" style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;">
+                            <option value="">Select course</option>
+                            @foreach (var course in Model.Courses)
+                            {
+                                <option value="@course.CourseId">@course.Description</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Student.CourseId" style="display: block; font-size: 12px; color: #DC3545; margin-top: 4px;"></span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px; padding-top: 24px; border-top: 1px solid #EBEBEB;">
+                    <a asp-action="Index" style="padding: 8px 20px; background-color: #F4F4F4; border: 1px solid #EBEBEB; border-radius: 4px; cursor: pointer; color: #2C2C2C; font-weight: 500; text-decoration: none; transition: all 0.2s;">
+                        Cancel
+                    </a>
+                    <button type="submit" style="padding: 8px 20px; background-color: #1F3A5F; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;">
+                        <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+                        Save Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>

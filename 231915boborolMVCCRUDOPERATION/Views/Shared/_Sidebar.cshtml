@@ -1,0 +1,64 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 z-40 h-screen w-64 border-r border-border bg-white shadow-sm">
+    <div class="flex h-full flex-col">
+        <!-- Logo -->
+        <div class="flex h-16 items-center gap-3 border-b border-border px-6">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900">
+                <i data-lucide="graduation-cap" class="h-5 w-5 text-white"></i>
+            </div>
+            <span class="text-lg font-semibold text-foreground">SMS</span>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="flex-1 space-y-1 px-3 py-4">
+            <a asp-controller="_231915boborolDASHBOARD" asp-action="Index" 
+               class="sidebar-link @(currentController.Contains("DASHBOARD") ? "active" : "")">
+                <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+                <span>Dashboard</span>
+            </a>
+            
+            <a asp-controller="_231915boborolSTUDENT" asp-action="Index"
+               class="sidebar-link @(currentController.Contains("STUDENT") ? "active" : "")">
+                <i data-lucide="users" class="h-5 w-5"></i>
+                <span>Students</span>
+            </a>
+            
+            <a asp-controller="_231915boborolCOURSE" asp-action="Index"
+               class="sidebar-link @(currentController.Contains("COURSE") ? "active" : "")">
+                <i data-lucide="book-open" class="h-5 w-5"></i>
+                <span>Courses</span>
+            </a>
+            
+            <a asp-controller="_231915boborolREPORTS" asp-action="Index"
+               class="sidebar-link @(currentController.Contains("REPORTS") ? "active" : "")">
+                <i data-lucide="file-text" class="h-5 w-5"></i>
+                <span>Reports</span>
+            </a>
+        </nav>
+        
+        <!-- User Section -->
+        <div class="border-t border-border p-4">
+            <div class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-sm font-medium">
+                    @{
+                        var userName = Context.Session.GetString("UserName") ?? "Admin";
+                        var initials = string.Join("", userName.Split(' ').Where(w => w.Length > 0).Take(2).Select(w => w[0]));
+                    }
+                    @initials
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-foreground">@userName</p>
+                    <p class="text-xs text-muted-foreground">Administrator</p>
+                </div>
+                <a asp-controller="_231915boborolLOGIN" asp-action="Logout" 
+                   class="btn-ghost rounded-md p-2" title="Logout">
+                    <i data-lucide="log-out" class="h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</aside>

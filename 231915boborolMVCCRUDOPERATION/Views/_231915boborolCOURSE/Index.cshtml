@@ -1,0 +1,135 @@
+@model List<_231915boborolMVCCRUDOPERATION.Models._231915boborolCOURSEMODEL>
+@{
+    ViewData["Title"] = "Courses";
+    Layout = "_Layout";
+}
+
+<!-- Navbar -->
+@await Html.PartialAsync("_Navbar")
+
+<!-- Page Container -->
+<div style="padding: 32px 24px; background-color: #F8F8F8; min-height: calc(100vh - 64px);">
+    <div style="max-width: 1400px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h1 style="font-size: 28px; font-weight: 600; color: #2C2C2C;">Courses</h1>
+                <p style="font-size: 14px; color: #999999; margin-top: 4px;">Manage course offerings</p>
+            </div>
+            <a asp-action="Create" style="background-color: #1F3A5F; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;">
+                <i data-lucide="plus" style="width: 18px; height: 18px;"></i>
+                Add Course
+            </a>
+        </div>
+
+        <!-- Success/Error Messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div style="background-color: #D4EDDA; border: 1px solid #C3E6CB; border-radius: 6px; padding: 12px 16px; margin-bottom: 24px; color: #155724; font-size: 14px;">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div style="background-color: #F8D7DA; border: 1px solid #F5C6CB; border-radius: 6px; padding: 12px 16px; margin-bottom: 24px; color: #721C24; font-size: 14px;">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- Search Bar -->
+        <div style="margin-bottom: 24px;">
+            <form method="get">
+                <input type="text" 
+                       name="searchTerm" 
+                       value="@ViewBag.SearchTerm"
+                       placeholder="Search courses..."
+                       style="width: 100%; max-width: 400px; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;" />
+            </form>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+            @foreach (var course in Model)
+            {
+                <div style="background-color: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 6px; padding: 20px; transition: all 0.2s;">
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                            <i data-lucide="book-open" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div style="display: flex; gap: 6px; opacity: 0; transition: opacity 0.2s;">
+                            <a asp-action="Edit" asp-route-id="@course.CourseId" 
+                               style="padding: 6px 10px; background-color: #F4F4F4; border: none; border-radius: 4px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #1F3A5F;" title="Edit">
+                                <i data-lucide="pencil" style="width: 16px; height: 16px;"></i>
+                            </a>
+                            <button type="button" 
+                                    onclick="showDeleteModal(@course.CourseId, '@course.Description')"
+                                    style="padding: 6px 10px; background-color: #F4F4F4; border: none; border-radius: 4px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; color: #DC3545;" title="Delete">
+                                <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 style="font-weight: 600; color: #2C2C2C; margin-bottom: 8px;">@course.Description</h3>
+                    <p style="font-size: 13px; color: #999999;">@(course.Students?.Count ?? 0) students enrolled</p>
+                </div>
+            }
+        </div>
+
+        <!-- Summary -->
+        <div style="padding: 16px; text-align: right; font-size: 12px; color: #999999; margin-top: 24px;">
+            Showing @Model.Count of @ViewBag.TotalCount courses
+        </div>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div id="deleteModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50;">
+    <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.5);" onclick="hideDeleteModal()"></div>
+    <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; max-width: 400px;">
+        <div style="background-color: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 6px; padding: 24px;">
+            <h3 style="font-size: 18px; font-weight: 600; color: #2C2C2C; margin-bottom: 12px;">Delete Course</h3>
+            <p style="color: #666666; margin-bottom: 24px; font-size: 14px;">
+                Are you sure you want to delete <span id="deleteCourseName" style="font-weight: 600; color: #2C2C2C;"></span>? 
+                This will affect all students enrolled in this course.
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button onclick="hideDeleteModal()" style="padding: 8px 16px; background-color: #F4F4F4; border: 1px solid #EBEBEB; border-radius: 4px; cursor: pointer; color: #2C2C2C; font-weight: 500; transition: all 0.2s;">
+                    Cancel
+                </button>
+                <form id="deleteForm" method="post" style="display: inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" style="padding: 8px 16px; background-color: #DC3545; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: 500; transition: all 0.2s;">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showDeleteModal(id, name) {
+            document.getElementById('deleteCourseName').textContent = name;
+            document.getElementById('deleteForm').action = '/_231915boborolCOURSE/Delete/' + id;
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+        
+        function hideDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+
+        // Hover effect for cards
+        document.querySelectorAll('[style*="background-color: #FFFFFF"]').forEach(card => {
+            if (card.querySelector('h3')) {
+                card.addEventListener('mouseenter', function() {
+                    const btn = this.querySelector('[onclick*="showDeleteModal"]').parentElement;
+                    btn.style.opacity = '1';
+                });
+                card.addEventListener('mouseleave', function() {
+                    const btn = this.querySelector('[onclick*="showDeleteModal"]').parentElement;
+                    btn.style.opacity = '0';
+                });
+            }
+        });
+    </script>
+}

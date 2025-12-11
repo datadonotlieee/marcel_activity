@@ -1,0 +1,51 @@
+@model _231915boborolMVCCRUDOPERATION.Models._231915boborolCOURSEMODEL
+@{
+    ViewData["Title"] = "Edit Course";
+    Layout = "_Layout";
+}
+
+<!-- Navbar -->
+@await Html.PartialAsync("_Navbar")
+
+<!-- Page Container -->
+<div style="padding: 32px 24px; background-color: #F8F8F8; min-height: calc(100vh - 64px);">
+    <div style="max-width: 500px;">
+        <!-- Back Link -->
+        <a asp-action="Index" style="display: inline-flex; align-items: center; gap: 8px; color: #1F3A5F; text-decoration: none; margin-bottom: 24px; font-weight: 500;">
+            <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+            Back to Courses
+        </a>
+
+        <!-- Form Card -->
+        <div style="background-color: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 6px; padding: 32px;">
+            <h1 style="font-size: 24px; font-weight: 600; color: #2C2C2C; margin-bottom: 8px;">Edit Course</h1>
+            <p style="font-size: 14px; color: #999999; margin-bottom: 32px;">Update course information</p>
+
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="CourseId" />
+                
+                <div>
+                    <label asp-for="Description" style="display: block; font-size: 12px; font-weight: 600; color: #2C2C2C; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Course Description *</label>
+                    <input asp-for="Description" 
+                           placeholder="e.g., Bachelor of Science in Information Technology"
+                           style="width: 100%; padding: 8px 12px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 14px; background-color: #FFFFFF;" />
+                    <p style="font-size: 12px; color: #999999; margin-top: 6px;">
+                        Enter the full name/description of the course.
+                    </p>
+                    <span asp-validation-for="Description" style="display: block; font-size: 12px; color: #DC3545; margin-top: 4px;"></span>
+                </div>
+
+                <!-- Form Actions -->
+                <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px; padding-top: 24px; border-top: 1px solid #EBEBEB;">
+                    <a asp-action="Index" style="padding: 8px 20px; background-color: #F4F4F4; border: 1px solid #EBEBEB; border-radius: 4px; cursor: pointer; color: #2C2C2C; font-weight: 500; text-decoration: none; transition: all 0.2s;">
+                        Cancel
+                    </a>
+                    <button type="submit" style="padding: 8px 20px; background-color: #1F3A5F; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;">
+                        <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+                        Update Course
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>

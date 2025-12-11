@@ -1,0 +1,228 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<style>
+    body { background: linear-gradient(135deg, #F8F8F8 0%, #F4F4F4 100%); }
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        background-color: #FFFFFF;
+        border: 1px solid #EBEBEB;
+        border-radius: 8px;
+        padding: 40px;
+        animation: fadeIn 0.4s ease-out;
+    }
+    .login-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+    .login-icon {
+        width: 56px;
+        height: 56px;
+        background-color: #1F3A5F;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+    .login-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #2C2C2C;
+        margin-bottom: 8px;
+    }
+    .login-subtitle {
+        font-size: 14px;
+        color: #666666;
+    }
+    .form-field {
+        margin-bottom: 20px;
+    }
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #2C2C2C;
+        margin-bottom: 8px;
+    }
+    .form-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #DCDCDC;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: all 0.2s;
+        font-family: inherit;
+    }
+    .form-input:focus {
+        outline: none;
+        border-color: #1F3A5F;
+        box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.1);
+    }
+    .password-toggle {
+        position: relative;
+    }
+    .password-toggle-btn {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #999999;
+        cursor: pointer;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .password-toggle-btn:hover {
+        color: #2C2C2C;
+    }
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 24px;
+        font-size: 14px;
+    }
+    .remember-me input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: #1F3A5F;
+    }
+    .remember-me label {
+        color: #666666;
+        cursor: pointer;
+        margin-bottom: 0;
+    }
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #1F3A5F;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .submit-btn:hover {
+        background-color: #2A4A75;
+    }
+    .error-message {
+        background-color: rgba(198, 40, 40, 0.05);
+        border: 1px solid rgba(198, 40, 40, 0.2);
+        color: #C62828;
+        padding: 12px 14px;
+        border-radius: 5px;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    .login-footer {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 13px;
+        color: #999999;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <!-- Header -->
+        <div class="login-header">
+            <div class="login-icon">
+                <i data-lucide="graduation-cap" style="width: 32px; height: 32px; color: white;"></i>
+            </div>
+            <h1 class="login-title">Student Management</h1>
+            <p class="login-subtitle">Sign in to your account</p>
+        </div>
+
+        <!-- Error Message -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-message">
+                <i data-lucide="alert-circle" style="display: inline; width: 16px; height: 16px; vertical-align: middle; margin-right: 8px;"></i>
+                @ViewBag.Error
+            </div>
+        }
+
+        <!-- Login Form -->
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            
+            <div class="form-field">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" 
+                       id="username" 
+                       name="Username"
+                       class="form-input"
+                       placeholder="Enter username"
+                       value="@Model.Username"
+                       required />
+            </div>
+
+            <div class="form-field">
+                <label for="password" class="form-label">Password</label>
+                <div class="password-toggle">
+                    <input type="password" 
+                           id="password" 
+                           name="Password"
+                           class="form-input"
+                           placeholder="Enter password"
+                           style="padding-right: 44px;"
+                           required />
+                    <button type="button" 
+                            class="password-toggle-btn"
+                            onclick="togglePassword()">
+                        <i data-lucide="eye" id="eyeIcon" style="width: 18px; height: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="remember-me">
+                <input type="checkbox" id="rememberMe" name="RememberMe" value="true" />
+                <label for="rememberMe">Remember me</label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Sign In
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <p class="login-footer">
+            CRUD Operation System • Version 2.0
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');            }
+            lucide.createIcons();
+        }
+    </script>
+}

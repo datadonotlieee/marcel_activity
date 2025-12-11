@@ -1,0 +1,200 @@
+@model _231915boborolMVCCRUDOPERATION.Models.ReportsViewModel
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "_Layout";
+}
+
+<!-- Navbar -->
+@await Html.PartialAsync("_Navbar")
+
+<!-- Page Container -->
+<div style="padding: 32px 24px; background-color: #F8F8F8; min-height: calc(100vh - 64px);">
+    <div style="max-width: 1400px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="margin-bottom: 32px;">
+            <h1 style="font-size: 28px; font-weight: 600; color: #2C2C2C;">Reports</h1>
+            <p style="font-size: 14px; color: #999999; margin-top: 4px;">Generate and view reports</p>
+        </div>
+
+        <!-- Report Type Selection Tabs -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 32px;">
+            <a asp-action="Index" asp-route-reportType="all-students"
+               style="background-color: #FFFFFF; border: 1px solid @(Model.ActiveReport == "all-students" ? "#1F3A5F" : "#EBEBEB"); border-radius: 6px; padding: 20px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; align-items: center; gap: 16px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; background-color: @(Model.ActiveReport == "all-students" ? "#1F3A5F" : "#F4F4F4"); color: @(Model.ActiveReport == "all-students" ? "white" : "#1F3A5F");">
+                    <i data-lucide="users" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                    <p style="font-weight: 600; color: #2C2C2C;">All Students</p>
+                    <p style="font-size: 12px; color: #999999; margin-top: 2px;">Complete list of all enrolled students</p>
+                </div>
+            </a>
+
+            <a asp-action="Index" asp-route-reportType="per-course"
+               style="background-color: #FFFFFF; border: 1px solid @(Model.ActiveReport == "per-course" ? "#1F3A5F" : "#EBEBEB"); border-radius: 6px; padding: 20px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; align-items: center; gap: 16px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; background-color: @(Model.ActiveReport == "per-course" ? "#1F3A5F" : "#F4F4F4"); color: @(Model.ActiveReport == "per-course" ? "white" : "#1F3A5F");">
+                    <i data-lucide="book-open" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                    <p style="font-weight: 600; color: #2C2C2C;">Students per Course</p>
+                    <p style="font-size: 12px; color: #999999; margin-top: 2px;">Student breakdown by course enrollment</p>
+                </div>
+            </a>
+
+            <a asp-action="Index" asp-route-reportType="birthday"
+               style="background-color: #FFFFFF; border: 1px solid @(Model.ActiveReport == "birthday" ? "#1F3A5F" : "#EBEBEB"); border-radius: 6px; padding: 20px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; align-items: center; gap: 16px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; background-color: @(Model.ActiveReport == "birthday" ? "#1F3A5F" : "#F4F4F4"); color: @(Model.ActiveReport == "birthday" ? "white" : "#1F3A5F");">
+                    <i data-lucide="cake" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                    <p style="font-weight: 600; color: #2C2C2C;">Birthday Celebrants</p>
+                    <p style="font-size: 12px; color: #999999; margin-top: 2px;">Students with birthdays per month</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Report Content -->
+        <div style="background-color: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 6px; overflow: hidden;">
+            <!-- Report Header -->
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #EBEBEB; padding: 16px 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i data-lucide="file-text" style="width: 20px; height: 20px; color: #999999;"></i>
+                    <h3 style="font-weight: 600; color: #2C2C2C; font-size: 16px;">
+                        @if (Model.ActiveReport == "all-students") { <text>All Students</text> }
+                        else if (Model.ActiveReport == "per-course") { <text>Students per Course</text> }
+                        else { <text>Birthday Celebrants</text> }
+                    </h3>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    @if (Model.ActiveReport == "birthday")
+                    {
+                        <form method="get" style="display: flex; align-items: center; gap: 8px;">
+                            <input type="hidden" name="reportType" value="birthday" />
+                            <select name="month" style="padding: 6px 10px; border: 1px solid #EBEBEB; border-radius: 4px; font-size: 13px;" onchange="this.form.submit()">
+                                <option value="all" selected="@(Model.SelectedMonth == "all")">All Months</option>
+                                @foreach (var celebrant in Model.BirthdayCelebrants)
+                                {
+                                    <option value="@celebrant.Month.ToLower()" 
+                                            selected="@(Model.SelectedMonth == celebrant.Month.ToLower())">
+                                        @celebrant.Month
+                                    </option>
+                                }
+                            </select>
+                        </form>
+                    }
+                    <button onclick="window.print()" style="padding: 6px 12px; background-color: #F4F4F4; border: 1px solid #EBEBEB; border-radius: 4px; cursor: pointer; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;">
+                        <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+
+            <!-- All Students Report -->
+            @if (Model.ActiveReport == "all-students")
+            {
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #F8F8F8; border-bottom: 1px solid #EBEBEB;">
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">ID</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Name</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Gender</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Birthday</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Course</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in Model.Students)
+                        {
+                            <tr style="border-bottom: 1px solid #EBEBEB;">
+                                <td style="padding: 12px 16px; color: #2C2C2C; font-weight: 500;">@student.StudentId</td>
+                                <td style="padding: 12px 16px; color: #2C2C2C;">@student.FullName</td>
+                                <td style="padding: 12px 16px;">
+                                    <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; background-color: @(student.Gender == "Male" ? "#E3F2FD" : "#FCE4EC"); color: @(student.Gender == "Male" ? "#1565C0" : "#C2185B");">
+                                        @student.Gender
+                                    </span>
+                                </td>
+                                <td style="padding: 12px 16px; color: #2C2C2C;">@student.Birthday.ToString("MMM dd, yyyy")</td>
+                                <td style="padding: 12px 16px; color: #2C2C2C; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">@student.Course?.Description</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            <!-- Students per Course Report -->
+            @if (Model.ActiveReport == "per-course")
+            {
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #F8F8F8; border-bottom: 1px solid #EBEBEB;">
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Course ID</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Course Description</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Total Students</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in Model.CourseReports)
+                        {
+                            <tr style="border-bottom: 1px solid #EBEBEB;">
+                                <td style="padding: 12px 16px; color: #2C2C2C; font-weight: 500;">@report.CourseId</td>
+                                <td style="padding: 12px 16px; color: #2C2C2C;">@report.Description</td>
+                                <td style="padding: 12px 16px; color: #2C2C2C;">@report.StudentCount</td>
+                                <td style="padding: 12px 16px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <div style="height: 6px; width: 120px; border-radius: 3px; background-color: #F4F4F4; overflow: hidden;">
+                                            <div style="height: 100%; background-color: #1F3A5F; border-radius: 3px;" style="width: @(report.Percentage)%"></div>
+                                        </div>
+                                        <span style="font-size: 12px; color: #999999; min-width: 30px;">@report.Percentage%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            <!-- Birthday Celebrants Report -->
+            @if (Model.ActiveReport == "birthday")
+            {
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #F8F8F8; border-bottom: 1px solid #EBEBEB;">
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Month</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Celebrants</th>
+                            <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #2C2C2C; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Students</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var filteredCelebrants = Model.SelectedMonth == "all" 
+                                ? Model.BirthdayCelebrants 
+                                : Model.BirthdayCelebrants.Where(c => c.Month.ToLower() == Model.SelectedMonth).ToList();
+                        }
+                        @foreach (var celebrant in filteredCelebrants)
+                        {
+                            <tr style="border-bottom: 1px solid #EBEBEB;">
+                                <td style="padding: 12px 16px; color: #2C2C2C; font-weight: 500;">@celebrant.Month</td>
+                                <td style="padding: 12px 16px;">
+                                    <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; background-color: #E3F2FD; color: #1565C0;">
+                                        @celebrant.Count celebrant(s)
+                                    </span>
+                                </td>
+                                <td style="padding: 12px 16px; color: #2C2C2C; max-width: 400px; overflow: hidden; text-overflow: ellipsis;">
+                                    @if (celebrant.Students.Any())
+                                    {
+                                        <span style="color: #666666;">
+                                            @string.Join(", ", celebrant.Students.Select(s => s.FullName))
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span style="color: #999999;">No celebrants</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>

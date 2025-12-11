@@ -1,0 +1,146 @@
+@model _231915boborolMVCCRUDOPERATION.Models._231915boborolSTUDENTMODEL
+@{
+    ViewData["Title"] = "Student Profile";
+    Layout = "_Layout";
+}
+
+<!-- Navbar -->
+@await Html.PartialAsync("_Navbar")
+
+<!-- Page Container -->
+<div style="padding: 32px 24px; background-color: #F8F8F8; min-height: calc(100vh - 64px);">
+    <div style="max-width: 600px;">
+        <!-- Back Link -->
+        <a asp-action="Index" style="display: inline-flex; align-items: center; gap: 8px; color: #1F3A5F; text-decoration: none; margin-bottom: 24px; font-weight: 500;">
+            <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+            Back to Students
+        </a>
+
+        <!-- Profile Card -->
+        <div style="background-color: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 6px; padding: 32px;">
+            <!-- Header Section -->
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #EBEBEB; margin-bottom: 24px;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background-color: #1F3A5F; color: white; font-size: 24px; font-weight: 600;">
+                        @Model.FirstName[0]@Model.LastName[0]
+                    </div>
+                    <div>
+                        <h2 style="font-size: 20px; font-weight: 600; color: #2C2C2C;">
+                            @Model.FirstName @(string.IsNullOrEmpty(Model.MiddleName) ? "" : Model.MiddleName[0] + ".") @Model.LastName
+                        </h2>
+                        <p style="color: #999999; margin-top: 4px;">@Model.Course?.Description</p>
+                    </div>
+                </div>
+                <a asp-action="Edit" asp-route-id="@Model.StudentId" style="padding: 8px 16px; background-color: #1F3A5F; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;">
+                    <i data-lucide="pencil" style="width: 16px; height: 16px;"></i>
+                    Edit
+                </a>
+            </div>
+
+            <!-- Details Grid -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <!-- Student ID -->
+                <div style="display: flex; gap: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="hash" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Student ID</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">@Model.StudentId</p>
+                    </div>
+                </div>
+
+                <!-- First Name -->
+                <div style="display: flex; gap: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">First Name</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">@Model.FirstName</p>
+                    </div>
+                </div>
+
+                <!-- Last Name -->
+                <div style="display: flex; gap: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Last Name</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">@Model.LastName</p>
+                    </div>
+                </div>
+
+                <!-- Middle Name -->
+                <div style="display: flex; gap: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Middle Name</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">@(Model.MiddleName ?? "N/A")</p>
+                    </div>
+                </div>
+
+                <!-- Birthday -->
+                <div style="display: flex; gap: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="calendar" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Birthday</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">@Model.Birthday.ToString("MMMM dd, yyyy")</p>
+                    </div>
+                </div>
+
+                <!-- Gender -->
+                <div style="display: flex; gap: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Gender</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">
+                            <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; background-color: @(Model.Gender == "Male" ? "#E3F2FD" : "#FCE4EC"); color: @(Model.Gender == "Male" ? "#1565C0" : "#C2185B");">
+                                @Model.Gender
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Course -->
+                <div style="display: flex; gap: 12px; grid-column: 1 / -1;">
+                    <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; background-color: #F4F4F4; color: #1F3A5F;">
+                        <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 12px; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Course</p>
+                        <p style="color: #2C2C2C; font-weight: 500; margin-top: 4px;">@Model.Course?.Description</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                            <div>
+                                <p class="text-sm text-muted-foreground">Gender</p>
+                                <p class="font-medium text-foreground">@Model.Gender</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 sm:col-span-2">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary">
+                                <i data-lucide="book-open" class="h-5 w-5 text-muted-foreground"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-muted-foreground">Course</p>
+                                <p class="font-medium text-foreground">@Model.Course?.Description</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

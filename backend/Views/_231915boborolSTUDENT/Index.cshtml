@@ -1,0 +1,151 @@
+@model List<_231893reyesMVCCRUDOPERATION.Models._231893reyesSTUDENTMODEL>
+@{
+    ViewData["Title"] = "Students";
+    Layout = "_Layout";
+    var courses = ViewBag.Courses as List<_231893reyesMVCCRUDOPERATION.Models._231893reyesCOURSEMODEL>;
+}
+
+<div class="flex min-h-screen">
+    @await Html.PartialAsync("_Sidebar")
+    
+    <main class="flex-1 ml-64">
+        <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 backdrop-blur px-6">
+            <div>
+                <h1 class="text-xl font-semibold text-foreground">Students</h1>
+                <p class="text-sm text-muted-foreground">Manage student records</p>
+            </div>
+        </header>
+        
+        <div class="p-6">
+            <div class="space-y-6 animate-fade-in">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="p-4 rounded-lg bg-green-900/20 border border-green-900/50 text-green-400">
+                        @TempData["Success"]
+                    </div>
+                }
+                
+                <!-- Actions Bar -->
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <form method="get" class="flex flex-1 gap-4">
+                        <div class="relative flex-1 max-w-sm">
+                            <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" 
+                                   name="searchTerm" 
+                                   value="@ViewBag.SearchTerm"
+                                   placeholder="Search students..."
+                                   style="padding-left: 2.5rem; padding-right: 1rem;"
+                                   class="h-10 w-full border border-gray-200 rounded-md bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        </div>
+                        <select name="courseFilter" class="w-48 h-10" onchange="this.form.submit()">
+                            <option value="">All Courses</option>
+                            @foreach (var course in courses)
+                            {
+                                <option value="@course.CourseId" 
+                                        selected="@(ViewBag.CourseFilter != null && (int)ViewBag.CourseFilter == course.CourseId)">
+                                    @course.Description.Split(' ').Last()
+                                </option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-secondary">Filter</button>
+                    </form>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i data-lucide="plus" class="h-4 w-4"></i>
+                        Add Student
+                    </a>
+                </div>
+
+                <!-- Table -->
+                <div class="rounded-lg border border-border bg-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Gender</th>
+                                    <th>Birthday</th>
+                                    <th>Course</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var student in Model)
+                                {
+                                    <tr>
+                                        <td class="font-medium">@student.StudentId</td>
+                                        <td>@student.FullName</td>
+                                        <td>
+                                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium @(student.Gender == "Male" ? "badge-male" : "badge-female")">
+                                                @student.Gender
+                                            </span>
+                                        </td>
+                                        <td>@student.Birthday.ToString("MMM dd, yyyy")</td>
+                                        <td class="max-w-[200px] truncate">@student.Course?.Description</td>
+                                        <td>
+                                            <div class="flex items-center justify-end gap-1">
+                                                <a asp-action="Details" asp-route-id="@student.StudentId" 
+                                                   class="btn btn-ghost p-2" title="View">
+                                                    <i data-lucide="eye" class="h-4 w-4"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@student.StudentId" 
+                                                   class="btn btn-ghost p-2" title="Edit">
+                                                    <i data-lucide="pencil" class="h-4 w-4"></i>
+                                                </a>
+                                                <button type="button" 
+                                                        onclick="showDeleteModal(@student.StudentId, '@student.FullName')"
+                                                        class="btn btn-ghost p-2 text-red-500" title="Delete">
+                                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination placeholder -->
+                <div class="flex items-center justify-between text-sm text-muted-foreground">
+                    <span>Showing @Model.Count of @ViewBag.TotalCount students</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Delete Modal -->
+<div id="deleteModal" class="fixed inset-0 z-50 hidden">
+    <div class="fixed inset-0 bg-black/80" onclick="hideDeleteModal()"></div>
+    <div class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md">
+        <div class="bg-card border border-border rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-foreground mb-2">Delete Student</h3>
+            <p class="text-muted-foreground mb-6">
+                Are you sure you want to delete <span id="deleteStudentName" class="font-medium text-foreground"></span>? 
+                This action cannot be undone.
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="hideDeleteModal()" class="btn btn-secondary">Cancel</button>
+                <form id="deleteForm" method="post" class="inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-destructive">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showDeleteModal(id, name) {
+            document.getElementById('deleteStudentName').textContent = name;
+            document.getElementById('deleteForm').action = '/_231893reyesSTUDENT/Delete/' + id;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+        
+        function hideDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+    </script>
+}
